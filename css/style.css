@@ -1,0 +1,767 @@
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Bodoni+Moda:wght@500;600;700&family=Lato:wght@400;500;600;700&display=swap');
+
+/* Configurando uma fonte local como alternativa para os títulos */
+@font-face {
+    font-family: 'Bodoni Local';
+    src: local('Bodoni 72'), local('Bodoni MT'), local('Georgia');
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* Definindo o estilo geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #F8F2E9;
+    color: #783D4B;
+    font-family: 'Lato', sans-serif;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+.assinatura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.assinatura a {
+    color: #783D4B;
+    font-family: 'Berkshire Swash', cursive;
+    font-size: 42px;
+    font-weight: 400;
+    text-decoration: none;
+    text-transform: none;
+}
+
+.assinatura span {
+    color: #B79556;
+    font-family: 'Bodoni Moda', 'Bodoni Local', serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+/* Apresentação inicial */
+.apresentacao {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 20px;
+    text-align: center;
+    gap: 35px;
+
+    /* Criando os pontinhos beges do fundo */
+    background-color: #FBF7F1;
+
+    /* Combinando dois backgrounds na apresentação */
+    background-image:
+        radial-gradient(#DCCBB8 0.8px, transparent 0.8px),
+        linear-gradient(135deg, #FBF7F1, #F8F2E9);
+
+    background-size: 22px 22px, cover;
+}
+
+.foto-laura {
+    width: 230px;
+    height: 230px;
+    position: relative;
+    border: 2px solid #B79556;
+    border-radius: 50%;
+    padding: 7px;
+    background-color: #F3E9DF;
+    box-shadow: 0 5px 18px rgba(120, 61, 75, 0.10);
+}
+
+.foto-laura img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Borboleta pousada na foto */
+.borboleta-pousada {
+    position: absolute;
+    width: 75px;
+    top: -27px;
+    right: -22px;
+    opacity: 0;
+    transform: scale(0.5) rotate(-15deg);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    pointer-events: none;
+}
+
+.borboleta-pousada svg {
+    width: 100%;
+}
+
+.borboleta-pousada.apareceu {
+    opacity: 1;
+    transform: scale(1) rotate(8deg);
+}
+
+.texto-apresentacao {
+    max-width: 600px;
+}
+
+.saudacao {
+    color: #B79556;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.texto-apresentacao h1 {
+    color: #783D4B;
+    font-family: 'Bodoni Moda', 'Bodoni Local', serif;
+    font-size: 42px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.texto-apresentacao p:last-child {
+    color: #6B5650;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Borboleta em movimento */
+.borboleta {
+    position: fixed;
+    top: 20%;
+    left: -60px;
+    width: 45px;
+    z-index: 10;
+    pointer-events: none;
+    animation: voar 7s ease-in-out 1 forwards;
+}
+
+.borboleta svg {
+    width: 100%;
+    height: auto;
+}
+
+/* Criando a animação responsável pelo voo da borboleta */
+@keyframes voar {
+
+    /* Definindo a posição inicial */
+    0% {
+        transform: translate(0, 0) rotate(-15deg);
+        opacity: 0;
+    }
+
+    /* Fazendo a borboleta aparecer */
+    15% {
+        opacity: 1;
+    }
+
+    /* Movendo a borboleta pelo meio da tela */
+    50% {
+        transform: translate(50vw, -60px) rotate(15deg);
+    }
+
+    /* Definindo a posição final */
+    100% {
+        transform: translate(110vw, -20px) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+/* Sobre mim */
+.sobre-mim {
+    padding: 80px 12%;
+    text-align: center;
+    background-color: #F3E9DF;
+}
+
+.subtitulo {
+    color: #B79556;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.sobre-mim h2,
+.projetos h2,
+.habilidades h2,
+.redes-sociais h2 {
+    color: #783D4B;
+    font-family: 'Bodoni Moda', 'Bodoni Local', serif;
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.texto-sobre {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: justify;
+
+    /* Organizando a biografia em duas colunas */
+    column-count: 2;
+    column-gap: 35px;
+    column-rule: 1px solid rgb(217, 197, 173);
+}
+
+.texto-sobre p {
+    break-inside: avoid;
+    color: #6B5650;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* Fotos dos interesses */
+.galeria-interesses {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 45px;
+    margin: 45px auto 25px;
+}
+
+.interesse {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+}
+
+.moldura-interesse {
+    width: 155px;
+    height: 155px;
+    padding: 6px;
+    border: 1.5px solid #B79556;
+    border-radius: 50%;
+    background-color: #F8F2E9;
+    box-shadow: 0 4px 14px rgba(120, 61, 75, 0.08);
+}
+
+.moldura-interesse img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.interesse span {
+    color: #783D4B;
+    font-family: 'Bodoni Moda', 'Bodoni Local', serif;
+    font-size: 15px;
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* Homenagem a Santa Teresinha */
+.homenagem-santa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 45px;
+}
+
+.frase-sobre {
+    color: #B79556;
+    font-family: 'Bodoni Moda', 'Bodoni Local', serif;
+    font-size: 19px;
+    font-weight: 600;
+    font-style: italic;
+}
+
+.assinatura-santa {
+    color: #783D4B;
+    font-family: 'Bodoni Moda', 'Bodoni Local', serif;
+    font-size: 14px;
+    font-weight: 500;
+    font-style: italic;
+    margin-top: 12px;
+}
+
+.rosa-santa {
+    width: 45px;
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(15px) scale(0.8);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.rosa-santa.aparecer {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.rosa-santa svg {
+    width: 100%;
+    height: auto;
+}
+
+/* Habilidades */
+.habilidades {
+    padding: 75px 12%;
+    text-align: center;
+    background-color: #F8F2E9;
+}
+
+.habilidades h2 {
+    margin-bottom: 20px;
+}
+
+.introducao-habilidades {
+    color: #6B5650;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.lista-habilidades {
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.lista-habilidades span {
+    color: #783D4B;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #B79556;
+    padding: 10px 18px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.lista-habilidades span:hover {
+    background-color: #783D4B;
+    color: #F8F2E9;
+}
+
+/* Projetos */
+.projetos {
+    padding: 80px 12%;
+    background-color: #F3E9DF;
+    text-align: center;
+}
+
+.introducao-projetos {
+    color: #6B5650;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 auto 35px;
+    max-width: 550px;
+}
+
+.projeto {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 25px 0;
+    border-bottom: 1px solid #D9C5AD;
+    text-align: left;
+}
+
+.projeto:last-child {
+    border-bottom: none;
+}
+
+.projeto h3 {
+    color: #783D4B;
+    font-family: 'Bodoni Moda', 'Bodoni Local', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.projeto p {
+    color: #6B5650;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 12px 0 10px;
+}
+
+.projeto span {
+    color: #B79556;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.projeto a {
+    display: inline-block;
+    color: #783D4B;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+    text-decoration: none;
+    border-bottom: 1px solid #B79556;
+    padding-bottom: 3px;
+    transition: color 0.3s ease;
+}
+
+.projeto a:hover {
+    color: #B79556;
+}
+
+/* Redes sociais */
+.redes-sociais {
+    padding: 75px 20px 85px;
+    text-align: center;
+    background-color: #F8F2E9;
+}
+
+.redes-sociais h2 {
+    margin-bottom: 18px;
+}
+
+.redes-sociais > p:not(.subtitulo) {
+    color: #6B5650;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 auto 30px;
+    max-width: 500px;
+}
+
+.lista-redes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.lista-redes a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #783D4B;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #D9C5AD;
+    padding: 12px 18px;
+    transition: all 0.3s ease;
+}
+
+.lista-redes a:hover {
+    color: #F8F2E9;
+    background-color: #783D4B;
+    border-color: #783D4B;
+    transform: translateY(-3px);
+}
+
+.lista-redes svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* Rodapé */
+.rodape {
+    background-color: #783D4B;
+    color: #F8F2E9;
+    text-align: center;
+    padding: 45px 20px 30px;
+}
+
+.assinatura-rodape {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.nome-rodape {
+    color: #F8F2E9;
+    font-family: 'Berkshire Swash', cursive;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.assinatura-rodape span:last-child {
+    color: #D9B978;
+    font-family: 'Bodoni Moda', 'Bodoni Local', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.rodape p {
+    color: #F3E9DF;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.linha-rodape {
+    width: 90px;
+    height: 1px;
+    background-color: #B79556;
+    margin: 25px auto;
+}
+
+.creditos {
+    color: #E2CDBD;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Adaptando o layout para celulares */
+@media (max-width: 600px) {
+
+    .assinatura a {
+        font-size: 34px;
+    }
+
+    .apresentacao {
+        min-height: auto;
+        padding: 55px 20px;
+    }
+
+    .foto-laura {
+        width: 195px;
+        height: 195px;
+    }
+
+    .texto-apresentacao h1 {
+        font-size: 32px;
+    }
+
+    .sobre-mim,
+    .projetos,
+    .habilidades {
+        padding: 60px 8%;
+    }
+
+    .sobre-mim h2,
+    .projetos h2,
+    .habilidades h2,
+    .redes-sociais h2 {
+        font-size: 30px;
+    }
+
+    .texto-sobre p {
+        font-size: 15px;
+    }
+
+    .frase-sobre {
+        font-size: 17px;
+    }
+
+    .galeria-interesses {
+        gap: 25px;
+    }
+
+    .moldura-interesse {
+        width: 125px;
+        height: 125px;
+    }
+
+    .lista-redes {
+        gap: 10px;
+    }
+
+    .lista-redes a {
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    .rodape {
+        padding: 40px 18px 25px;
+    }
+}
+
+/* Recursos adicionais exigidos no projeto integrador */
+
+/* Demonstrando seletores por ID e seletores combinados */
+#inicio .texto-apresentacao h1 {
+    color: #783D4B;
+}
+
+#sobre .texto-sobre p {
+    orphans: 2;
+    widows: 2;
+}
+
+/* Utilizando currentColor nos ícones */
+.lista-redes a svg {
+    color: currentColor;
+}
+
+/* Botão de impressão com gradiente e border-image */
+.botao-imprimir {
+    display: inline-block;
+    margin: 25px 8px 0;
+    padding: 12px 22px;
+    color: #783D4B;
+
+    /* Segundo gradiente: botão */
+    background: linear-gradient(135deg, #FBF7F1, #EAD9C8);
+
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    /* Aplicando borda com imagem em gradiente */
+    border: 2px solid;
+    border-image: linear-gradient(135deg, #B79556, #783D4B) 1;
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.botao-imprimir:hover {
+    transform: translateY(-3px) scale(1.02);
+    background: linear-gradient(135deg, #F3E9DF, #E2CDBD);
+}
+
+/* Botão de contato */
+.botao-contato {
+    display: inline-block;
+    margin: 25px 8px 0;
+    padding: 12px 18px;
+    color: #783D4B;
+    border: 1px solid rgb(183, 149, 86);
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.botao-contato:hover {
+    color: #F8F2E9;
+    background-color: #783D4B;
+    transform: translateY(-3px);
+}
+
+/* Terceiro gradiente: rodapé */
+.rodape {
+    background: linear-gradient(135deg, #783D4B, #542B37);
+}
+
+/* Ajustando as colunas em telas menores */
+@media (max-width: 700px) {
+
+    .texto-sobre {
+        column-count: 1;
+        column-gap: 0;
+        column-rule: none;
+    }
+}
+
+/* Configurando a impressão em folha A4 */
+@page {
+    size: A4;
+    margin: 1.5cm;
+}
+
+/* Preparando uma versão específica para impressão */
+@media print {
+
+    body {
+        background: #FFFFFF;
+        color: #000000;
+        font-size: 11pt;
+    }
+
+    /* Escondendo elementos desnecessários na impressão */
+    .cabecalho,
+    .borboleta,
+    .borboleta-pousada,
+    .botao-imprimir,
+    .botao-contato {
+        display: none !important;
+    }
+
+    /* Retirando os fundos coloridos */
+    .apresentacao,
+    .sobre-mim,
+    .habilidades,
+    .projetos,
+    .redes-sociais,
+    .rodape {
+        min-height: auto;
+        padding: 18px 0;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        break-inside: avoid;
+    }
+
+    /* Melhorando a leitura dos textos */
+    .texto-apresentacao h1,
+    .sobre-mim h2,
+    .habilidades h2,
+    .projetos h2,
+    .redes-sociais h2,
+    .projeto h3,
+    .texto-sobre p,
+    .introducao-habilidades,
+    .introducao-projetos,
+    .redes-sociais > p:not(.subtitulo),
+    .rodape p,
+    .creditos {
+        color: #000000 !important;
+    }
+
+    .texto-sobre {
+        column-count: 1;
+        column-rule: none;
+    }
+
+    .foto-laura,
+    .moldura-interesse {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    /* Mantendo os links identificáveis */
+    a {
+        color: #000000 !important;
+        text-decoration: underline;
+    }
+
+    .lista-habilidades span,
+    .lista-redes a {
+        border: 1px solid #999999;
+        color: #000000 !important;
+        background: #FFFFFF !important;
+    }
+
+    .rodape {
+        border-top: 1px solid #999999;
+    }
+}
