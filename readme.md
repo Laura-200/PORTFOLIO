@@ -5,6 +5,7 @@
 ### Portfólio Pessoal
 
 https://portfolio-lauramagalhaes.netlify.app
+
 **Estudante de Desenvolvimento de Sistemas | Bailarina Clássica | Música e Tecnologia**
 
 Um espaço para apresentar minha trajetória, meus interesses, habilidades e projetos, reunindo tecnologia, arte, criatividade e desenvolvimento pessoal.
